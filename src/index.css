@@ -1,1 +1,54 @@
 @import "tailwindcss";
+/* ArcMoon code colors (class names from arcmoon-highlight's classPrefix: "arcm-") */
+:root {
+  --arcm-punct: #7b7b88;
+  --arcm-tag: #ff7a8c;
+  --arcm-key: #7cc4ff;
+  --arcm-string: #8fdba8;
+  --arcm-number: #f5b971;
+  --arcm-keyword: #c4a3ff;
+  --arcm-logic: #67d4e8;
+  --arcm-comment: #6e6e78;
+  --arcm-call: #f0d38a;
+}
+.arcm-open-bracket, .arcm-close-bracket, .arcm-equal, .arcm-colon, .arcm-comma, .arcm-js-operator { color: var(--arcm-punct); }
+.arcm-identifier, .arcm-end-keyword { color: var(--arcm-tag); }
+.arcm-end-keyword { font-weight: 600; }
+.arcm-import, .arcm-slot, .arcm-for-each, .arcm-runtime-keyword, .arcm-js-keyword, .arcm-exclamation-mark { color: var(--arcm-keyword); }
+.arcm-key, .arcm-js-key, .arcm-js-property { color: var(--arcm-key); }
+.arcm-string, .arcm-js-string { color: var(--arcm-string); }
+.arcm-number, .arcm-boolean, .arcm-js-number, .arcm-word, .arcm-escape, .arcm-js-regex { color: var(--arcm-number); }
+.arcm-logic-open, .arcm-logic-close { color: var(--arcm-logic); }
+.arcm-js-call { color: var(--arcm-call); }
+.arcm-comment, .arcm-js-comment { color: var(--arcm-comment); font-style: italic; }
+.arcm-css-selector, .arcm-css-class, .arcm-css-id, .arcm-css-pseudo { color: var(--arcm-call); }
+.arcm-css-at-rule, .arcm-css-important { color: var(--arcm-keyword); }
+.arcm-css-property, .arcm-css-variable, .arcm-css-attribute { color: var(--arcm-key); }
+.arcm-css-value, .arcm-css-color, .arcm-css-string { color: var(--arcm-string); }
+.arcm-css-number { color: var(--arcm-number); }
+.arcm-css-function { color: var(--arcm-logic); }
+.arcm-css-punctuation { color: var(--arcm-punct); }
+.arcm-css-comment { color: var(--arcm-comment); font-style: italic; }
+.arcm-js-name { color: #e4e4e8; }
+
+/* Code in the Contributing section is always monospace */
+#contributing pre,
+#contributing code,
+#contributing pre span,
+#contributing .mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Terminal blocks (Prism's bash grammar). Prism wraps tokens in <span class="token ...">. */
+#contributing .token.comment { color: var(--arcm-comment); font-style: italic; }
+#contributing .token.function,
+#contributing .token.builtin { color: var(--arcm-call); }
+#contributing .token.string { color: var(--arcm-string); }
+#contributing .token.parameter,
+#contributing .token.variable,
+#contributing .token.environment { color: var(--arcm-key); }
+#contributing .token.keyword,
+#contributing .token.boolean { color: var(--arcm-keyword); }
+#contributing .token.operator,
+#contributing .token.punctuation { color: var(--arcm-punct); }
+#contributing .token.number { color: var(--arcm-number); }
