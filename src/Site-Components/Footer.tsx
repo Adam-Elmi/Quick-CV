@@ -4,6 +4,7 @@ import { platforms } from "../Utilities/data";
 const links = [
   { name: "Home", path: "/" },
   { name: "Templates", path: "/templates" },
+  { name: "Docs", path: "/docs" },
   { name: "About", path: "/about" },
   { name: "License", path: "https://github.com/Adam-Elmi/Quick-CV/blob/master/LICENSE" },
 ];
