@@ -82,6 +82,24 @@ export interface CVData {
     fontFamily: string;
 }
 
+/**
+ * Placeholder text a template shows for any empty field.
+ * Entry sections (experience, education, ...) take one default per field of an entry.
+ */
+export interface TemplateDefaults {
+    picture?: string;
+    link?: string;
+    profile?: Partial<Record<"firstName" | "lastName" | "title" | "email" | "phone" | "city" | "country" | "sectionTitle", string>>;
+    titles?: Partial<Record<"education" | "experience" | "skills" | "projects" | "languages" | "awards" | "certifications", string>>;
+    education?: Record<string, string>;
+    experience?: Record<string, string>;
+    skills?: Record<string, string>;
+    projects?: Record<string, string>;
+    languages?: Record<string, string>;
+    awards?: Record<string, string>;
+    certifications?: Record<string, string>;
+}
+
 export interface TemplateConfig {
     name: string;
     description: string;
@@ -91,10 +109,12 @@ export interface TemplateConfig {
         skills: { max: number };
     };
     requiredFields: string[];
-    defaults?: Record<string, string>;
+    defaults?: TemplateDefaults;
     demoData?: Record<string, string>;
     defaultFont?: string;
     hiddenSections?: string[];
+    /** Form inputs (their data-id, e.g. "Section-Title-Profile") this template never prints, so the form hides them. */
+    hiddenFields?: string[];
 }
 
 export interface FieldStyle {
