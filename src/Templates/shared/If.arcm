@@ -1,0 +1,13 @@
+# If: show the content only when a value is not empty.
+#
+#   [import = If: "../../shared/If.arcm" !]      (the path is from the file that uses it)
+#
+#   [If = when: ${ job.description }$]
+#     [div = class: "text"]${ job.description }$[end]
+#   [end:If]
+#
+# "Empty" means an empty string, undefined or null. ArcMoon writes nothing for an empty
+# list, so the content is repeated once when there is a value and zero times when there
+# is not. The content can use any variable that is visible where the If is written.
+${ const { when } = ArcMoon.props(); }$
+[for-each = ${ when ? [when] : [] }$, as: "_"][slot!][end]

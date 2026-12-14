@@ -12,6 +12,9 @@
   "dependencies": {
     "@react-pdf/renderer": "^4.3.1",
     "@tailwindcss/vite": "^4.1.17",
+    "arcmoon": "^1.2.0",
+    "arcmoon-highlight": "^1.2.1",
+    "prismjs": "^1.30.0",
     "react": "^18.3.1",
     "react-colorful": "^5.7.0",
     "react-dom": "^18.3.1",
@@ -19,7 +22,6 @@
     "react-pdf-html": "^2.1.4",
     "react-router-dom": "^7.0.2",
     "react-syntax-highlighter": "^16.1.0",
-    "sommark": "^4.4.0",
     "tailwindcss": "^4.1.17"
   },
   "devDependencies": {

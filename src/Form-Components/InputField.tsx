@@ -31,7 +31,7 @@ export default function InputField({
           placeholder=" "
           className={`
             peer
-            w-full pl-10 pr-10 pt-5 pb-2
+            w-full pl-10 pr-10 pt-8 pb-2
             bg-[#13131A] border rounded-lg
             border-[#2a2a38]
             text-[#c9cbd8] text-sm font-medium
@@ -40,7 +40,7 @@ export default function InputField({
             placeholder-transparent
             focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/30
             hover:border-[#3d3f52]
-            min-h-[100px] resize-y
+            min-h-[120px] resize-y
           `}
         />
       ) : (
@@ -67,7 +67,14 @@ export default function InputField({
 
       <label
         className={`
-          absolute left-10 top-2 right-3
+          absolute
+          ${multiline
+            // A solid strip along the top edge, so text scrolling inside the textarea
+            // never shows through the label
+            ? `left-px right-4 top-px pl-[39px] pr-2 pt-[7px] pb-1 bg-[#13131A] rounded-tl-lg
+               peer-placeholder-shown:pt-[13px] peer-focus:pt-[7px]`
+            : `left-10 top-2 right-3
+               peer-placeholder-shown:top-3.5 peer-focus:top-2`}
           truncate
           text-[10px] font-bold uppercase tracking-wider text-[#8b8fa8]
           transition-all duration-200 ease-in-out
@@ -77,14 +84,11 @@ export default function InputField({
           peer-placeholder-shown:normal-case
           peer-placeholder-shown:tracking-normal
           peer-placeholder-shown:text-[#8b8fa8]
-          peer-placeholder-shown:top-3.5
-          peer-focus:top-2
           peer-focus:text-[10px]
           peer-focus:font-bold
           peer-focus:uppercase
           peer-focus:tracking-wider
           peer-focus:text-indigo-400
-          ${multiline ? 'peer-focus:top-2' : ''}
         `}
       >
         {label}

@@ -1,0 +1,52 @@
+# Basic CV: one clean column. The photo shows only when the user adds one.
+# The layout holds the page and its CSS; each part of the CV is a file in sections/.
+[import = Header: "./sections/header.arcm" !]
+[import = Experience: "./sections/experience.arcm" !]
+[import = Education: "./sections/education.arcm" !]
+[import = Projects: "./sections/projects.arcm" !]
+[import = Skills: "./sections/skills.arcm" !]
+[import = Languages: "./sections/languages.arcm" !]
+[import = Awards: "./sections/awards.arcm" !]
+[import = Certifications: "./sections/certifications.arcm" !]
+
+${
+  const { picture, profile, titles, links, experience, education, skills, projects, languages, awards, certifications } = ArcMoon.props();
+}$
+
+# Classes sit directly on the elements and every flex row says flex-direction, so the PDF renderer reads them the same way as the preview
+[style]
+  body { font-family: 'Helvetica', sans-serif; color: #1f2937; line-height: 1.4; margin: 0; padding: 0; }
+  .page { padding: 34px 40px 0; }
+  .top { display: flex; flex-direction: row; justify-content: space-between; align-items: center; }
+  .top-text { flex: 1; }
+  .name { font-size: 26px; font-weight: bold; color: #111827; margin: 0; }
+  .role { font-size: 13px; color: #475569; margin-top: 3px; }
+  .contact { font-size: 10px; color: #475569; margin-top: 9px; }
+  .more { display: flex; flex-direction: row; flex-wrap: wrap; }
+  .more-item { font-size: 10px; color: #475569; margin-top: 3px; margin-right: 14px; }
+  .links { display: flex; flex-direction: row; flex-wrap: wrap; margin-top: 3px; font-size: 10px; color: #2563eb; }
+  .link { margin-right: 14px; }
+  .photo { width: 78px; height: 78px; border-radius: 39px; margin-left: 24px; }
+  .summary { font-size: 11px; line-height: 1.55; color: #334155; margin-top: 14px; }
+  .heading { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1.5px; color: #1e293b; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-top: 17px; }
+  .entry { margin-top: 9px; }
+  .row { display: flex; flex-direction: row; justify-content: space-between; }
+  .title { font-size: 11.5px; font-weight: bold; color: #111827; }
+  .date { font-size: 10px; color: #64748b; margin-left: 12px; }
+  .sub { font-size: 10.5px; font-style: italic; color: #475569; margin-top: 1px; }
+  .text { font-size: 10.5px; line-height: 1.45; color: #334155; margin-top: 3px; }
+  .url { font-size: 10px; color: #2563eb; margin-top: 1px; }
+  .tags { display: flex; flex-direction: row; flex-wrap: wrap; margin-top: 3px; }
+  .tag { font-size: 10px; color: #1e293b; background-color: #f1f5f9; border-radius: 3px; padding: 3px 8px; margin-right: 6px; margin-top: 6px; }
+[end]
+
+[div = class: "page"]
+  [Header = profile: ${ profile }$, links: ${ links }$, picture: ${ picture }$ !]
+  [Experience = title: ${ titles.experience }$, items: ${ experience }$ !]
+  [Education = title: ${ titles.education }$, items: ${ education }$ !]
+  [Projects = title: ${ titles.projects }$, items: ${ projects }$ !]
+  [Skills = title: ${ titles.skills }$, items: ${ skills }$ !]
+  [Languages = title: ${ titles.languages }$, items: ${ languages }$ !]
+  [Awards = title: ${ titles.awards }$, items: ${ awards }$ !]
+  [Certifications = title: ${ titles.certifications }$, items: ${ certifications }$ !]
+[end]

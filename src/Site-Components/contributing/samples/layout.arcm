@@ -1,0 +1,21 @@
+${ const { profile, titles, experience } = ArcMoon.props(); }$
+
+[style]
+  .name { font-size: 20px; font-weight: bold; }
+  .job  { font-size: 13px; color: #64748b; }
+  .row  { display: flex; flex-direction: row; justify-content: space-between; }
+[end]
+
+# Header
+[div = class: "name"]${ profile.firstName }$ ${ profile.lastName }$[end]
+[div = class: "job"]${ profile.title }$[end]
+
+# One entry for every job
+[h3]${ titles.experience }$[end]
+[for-each = ${ experience }$, as: "job"]
+  [div = class: "row"]
+    [div]${ job.position }$[end]
+    [div]${ job.start }$ - ${ job.end }$[end]
+  [end]
+  [div]${ job.company }$[end]
+[end]

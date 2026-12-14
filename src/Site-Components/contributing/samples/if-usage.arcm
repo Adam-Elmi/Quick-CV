@@ -1,0 +1,11 @@
+[import = If: "../shared/If.arcm" !]
+${ const { experience } = ArcMoon.props(); }$
+
+[for-each = ${ experience }$, as: "job"]
+  [div = class: "title"]${ job.position }$[end]
+
+  # Only written when the job has a description
+  [If = when: ${ job.description }$]
+    [div = class: "text"]${ job.description }$[end]
+  [end:If]
+[end]

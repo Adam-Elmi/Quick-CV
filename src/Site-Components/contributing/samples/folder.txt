@@ -1,0 +1,4 @@
+src/Templates/
+  my-template/
+    my_template.arcm    # the layout
+    config.ts           # name, fonts, demo data, defaults

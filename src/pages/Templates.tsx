@@ -103,14 +103,9 @@ export default function Templates() {
 
                   {/* Info */}
                   <div className="p-5 flex flex-col gap-3">
-                    <div>
-                      <h3 className="text-white font-bold text-sm tracking-tight mb-1">
-                        {template.name}
-                      </h3>
-                      <p className="text-[#8b8fa8] text-xs leading-relaxed line-clamp-2">
-                        {template.description}
-                      </p>
-                    </div>
+                    <h3 className="text-white font-bold text-sm tracking-tight">
+                      {template.name}
+                    </h3>
                     <div className="flex flex-wrap gap-1.5">
                       {template.tags.map((tag) => (
                         <span

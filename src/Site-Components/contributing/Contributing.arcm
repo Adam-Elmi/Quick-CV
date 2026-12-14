@@ -1,0 +1,334 @@
+# ###################
+# The Docs page (/docs). Compiled to static HTML at build time
+# (vite-plugin-arcmoon.ts); the code samples are real files, highlighted here.
+# ###################
+[import = Code: "./Code.arcm" !]
+[import = Step: "./Step.arcm" !]
+
+${
+  import { staticHighlight } from "arcmoon-highlight";
+  const hl = (src) => ({ raw: staticHighlight(src, { classPrefix: "arcm-" }) });
+
+  // What ArcMoon.props() gives a template (see Utilities/arcmoonRenderer.ts)
+  const data = [
+    ["profile",
+      'firstName, lastName, title, email, phone, city, country, summary, sectionTitle',
+      [
+        '${ const { profile } = ArcMoon.props(); }$',
+        '',
+        '[div = class: "name"]${ profile.firstName }$ ${ profile.lastName }$[end]',
+        '[div = class: "title"]${ profile.title }$[end]',
+        '[div = class: "contact"]${ profile.email }$ | ${ profile.phone }$ | ${ profile.city }$, ${ profile.country }$[end]',
+        '[div = class: "summary"]${ profile.summary }$[end]'
+      ].join('\n')],
+    ["titles",
+      'education, experience, skills, projects, languages, awards, certifications  (the section headings; the user can rename them)',
+      [
+        '${ const { titles } = ArcMoon.props(); }$',
+        '',
+        '[div = class: "heading"]${ titles.experience }$[end]',
+        '[div = class: "heading"]${ titles.education }$[end]',
+        '[div = class: "heading"]${ titles.skills }$[end]'
+      ].join('\n')],
+    ["picture",
+      'The photo the user added. It is empty when there is none, and an image with an empty source shows as broken. To skip it when empty, wrap it in If (see step 3).',
+      [
+        '${ const { picture } = ArcMoon.props(); }$',
+        '',
+        '[img = class: "photo", src: ${ picture }$, alt: "Profile photo" !]'
+      ].join('\n')],
+    ["links",
+      '[{ url }]  (limited by features.socialLinks.max)',
+      [
+        '${ const { links } = ArcMoon.props(); }$',
+        '',
+        '[for-each = ${ links }$, as: "link"]',
+        '  [div = class: "link"]${ link.url }$[end]',
+        '[end]'
+      ].join('\n')],
+    ["experience",
+      '[{ position, company, city, start, end, description }]',
+      [
+        '${ const { titles, experience } = ArcMoon.props(); }$',
+        '',
+        '[div = class: "heading"]${ titles.experience }$[end]',
+        '[for-each = ${ experience }$, as: "job"]',
+        '  [div = class: "entry"]',
+        '    [div = class: "row"]',
+        '      [div = class: "position"]${ job.position }$[end]',
+        '      [div = class: "dates"]${ job.start }$ - ${ job.end }$[end]',
+        '    [end]',
+        '    [div = class: "company"]${ job.company }$ | ${ job.city }$[end]',
+        '    [div = class: "text"]${ job.description }$[end]',
+        '  [end]',
+        '[end]'
+      ].join('\n')],
+    ["education",
+      '[{ school, degree, city, start, end, description }]',
+      [
+        '${ const { titles, education } = ArcMoon.props(); }$',
+        '',
+        '[div = class: "heading"]${ titles.education }$[end]',
+        '[for-each = ${ education }$, as: "edu"]',
+        '  [div = class: "entry"]',
+        '    [div = class: "row"]',
+        '      [div = class: "school"]${ edu.school }$[end]',
+        '      [div = class: "dates"]${ edu.start }$ - ${ edu.end }$[end]',
+        '    [end]',
+        '    [div = class: "degree"]${ edu.degree }$ | ${ edu.city }$[end]',
+        '    [div = class: "text"]${ edu.description }$[end]',
+        '  [end]',
+        '[end]'
+      ].join('\n')],
+    ["skills",
+      '[{ name }]  (limited by features.skills.max)',
+      [
+        '${ const { titles, skills } = ArcMoon.props(); }$',
+        '',
+        '[div = class: "heading"]${ titles.skills }$[end]',
+        '[div = class: "tags"]',
+        '  [for-each = ${ skills }$, as: "skill"]',
+        '    [div = class: "tag"]${ skill.name }$[end]',
+        '  [end]',
+        '[end]'
+      ].join('\n')],
+    ["projects",
+      '[{ name, tech, link, description }]',
+      [
+        '${ const { titles, projects } = ArcMoon.props(); }$',
+        '',
+        '[div = class: "heading"]${ titles.projects }$[end]',
+        '[for-each = ${ projects }$, as: "project"]',
+        '  [div = class: "entry"]',
+        '    [div = class: "row"]',
+        '      [div = class: "name"]${ project.name }$[end]',
+        '      [div = class: "tech"]${ project.tech }$[end]',
+        '    [end]',
+        '    [div = class: "link"]${ project.link }$[end]',
+        '    [div = class: "text"]${ project.description }$[end]',
+        '  [end]',
+        '[end]'
+      ].join('\n')],
+    ["languages",
+      '[{ name, level }]',
+      [
+        '${ const { titles, languages } = ArcMoon.props(); }$',
+        '',
+        '[div = class: "heading"]${ titles.languages }$[end]',
+        '[for-each = ${ languages }$, as: "lang"]',
+        '  [div = class: "language"]${ lang.name }$: ${ lang.level }$[end]',
+        '[end]'
+      ].join('\n')],
+    ["awards",
+      '[{ name, org, date, description }]',
+      [
+        '${ const { titles, awards } = ArcMoon.props(); }$',
+        '',
+        '[div = class: "heading"]${ titles.awards }$[end]',
+        '[for-each = ${ awards }$, as: "award"]',
+        '  [div = class: "entry"]',
+        '    [div = class: "row"]',
+        '      [div = class: "name"]${ award.name }$[end]',
+        '      [div = class: "dates"]${ award.date }$[end]',
+        '    [end]',
+        '    [div = class: "org"]${ award.org }$[end]',
+        '    [div = class: "text"]${ award.description }$[end]',
+        '  [end]',
+        '[end]'
+      ].join('\n')],
+    ["certifications",
+      '[{ name, issuer, issueDate, expiryDate, id, url }]',
+      [
+        '${ const { titles, certifications } = ArcMoon.props(); }$',
+        '',
+        '[div = class: "heading"]${ titles.certifications }$[end]',
+        '[for-each = ${ certifications }$, as: "cert"]',
+        '  [div = class: "entry"]',
+        '    [div = class: "row"]',
+        '      [div = class: "name"]${ cert.name }$[end]',
+        '      [div = class: "dates"]${ cert.issueDate }$[end]',
+        '    [end]',
+        '    [div = class: "issuer"]${ cert.issuer }$[end]',
+        '    [div = class: "text"]Expires ${ cert.expiryDate }$ | ID ${ cert.id }$[end]',
+        '    [div = class: "link"]${ cert.url }$[end]',
+        '  [end]',
+        '[end]'
+      ].join('\n')],
+  ];
+
+  const pdfTips = [
+    ["Flex rows need div children.", "The PDF renderer joins neighbouring spans into one line of text, so space-between has nothing to separate. Use div for the items."],
+    ["Always set flex-direction.", "A div is a column by default in the PDF. Write flex-direction: row for a row."],
+    ["Put classes on the elements.", "Descendant selectors like .row span are not read. Give each element its own class."],
+    ["Space with margin-top, not margin-bottom.", "A margin after the last element can push past the page edge and add an empty page. Put the space above each item instead."],
+    ["Text is already safe.", "Every value is escaped. Bold, color and size set in the form arrive as ready-made styled text."],
+  ];
+}$
+
+[section = id: "contributing", class: "px-6 py-16 sm:py-20"]
+  [div = class: "mx-auto max-w-5xl"]
+
+    # Heading
+    [div = class: "mb-14 max-w-2xl"]
+      [p = class: "mono mb-3 text-xs font-medium uppercase tracking-widest text-indigo-400"]Docs · Templates[end]
+      [h1 = class: "mb-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl"]Make your own template.[end]
+      [div = class: "mb-5 rounded-lg border border-[#2a2a38] bg-[#1a1a27] px-4 py-3 text-sm leading-relaxed text-[#8b8fa8]"]
+        This page is for developers who want to add a CV layout to Quick CV.
+        If you only want to make a CV, you don't need any of it: [a = href: "/create-cv", class: "text-indigo-300 underline decoration-indigo-500/40 underline-offset-4 hover:text-white"]start building[end].
+      [end]
+      [p = class: "text-sm leading-relaxed text-[#8b8fa8]"]
+        Templates are written in [a = href: "https://adam-elmi.github.io/ArcMoon-Site/docs/", target: "_blank", rel: "noopener noreferrer", class: "text-indigo-300 underline decoration-indigo-500/40 underline-offset-4 hover:text-white"]ArcMoon[end],
+        a template language for web pages: you write .arcm files and ArcMoon builds them into plain HTML.
+        A template is a folder with a layout file and a config. Your CV data arrives as ordinary lists,
+        so each part of the CV is a loop, with no limit on entries.
+      [end]
+    [end]
+
+    # Steps
+    [div = class: "mb-20"]
+      [Step = n: 1, title: "Clone the repo"]
+        [p = class: "text-sm leading-relaxed text-[#8b8fa8]"]
+          Start from your own copy of Quick CV: fork it on GitHub, clone your fork, install the packages and make a
+          branch for your template.
+        [end]
+        [Code = file: "src/Site-Components/contributing/samples/clone.sh", lang: "bash", title: "Terminal" !]
+      [end:Step]
+
+      [Step = n: 2, title: "Create the folder"]
+        [p = class: "text-sm leading-relaxed text-[#8b8fa8]"]The folder name becomes the template id.[end]
+        [Code = file: "src/Site-Components/contributing/samples/folder.txt", lang: "text", title: "src/Templates" !]
+      [end:Step]
+
+      [Step = n: 3, title: "Write the layout"]
+        [p = class: "text-sm leading-relaxed text-[#8b8fa8]"]
+          Read the CV data with [code = class: "mono text-indigo-300"]ArcMoon.props()[end], style the page with one
+          [code = class: "mono text-indigo-300"]\[style][end] block, and loop over each list. The code in
+          [code = class: "mono text-indigo-300"]\${ }$[end] is JavaScript that runs while the template is built, and
+          only what it prints reaches the page.
+        [end]
+        [Code = file: "src/Site-Components/contributing/samples/layout.arcm", title: "my_template.arcm" !]
+        [div = class: "rounded-lg border border-indigo-500/30 bg-indigo-500/5 px-4 py-3 text-sm leading-relaxed text-[#8b8fa8]"]
+          [strong = class: "text-indigo-300"]Tip: [end]one file is enough. Quick CV's own templates put each
+          section in its own file under [code = class: "mono text-indigo-300"]sections/[end], so each file stays short and easy to find.
+          Do the same if your template gets long: load a file with [code = class: "mono text-indigo-300"]\[import][end].
+          Every file in [code = class: "mono text-indigo-300"]sections/[end] is registered for you.
+        [end]
+
+        [div = class: "mt-2"]
+          [h4 = class: "mb-2 text-sm font-bold text-white"]Show something only when it has a value[end]
+          [p = class: "mb-4 text-sm leading-relaxed text-[#8b8fa8]"]
+            Many fields are optional: a job may have no description, and a CV may have no photo. ArcMoon has no
+            [code = class: "mono text-indigo-300"]\[if][end] block, so Quick CV ships a small
+            [code = class: "mono text-indigo-300"]If[end] component for this. Import it and wrap the part that
+            should be optional. Its content is written once when the value is filled in, and not at all when it is empty
+            (an empty text, [code = class: "mono text-indigo-300"]undefined[end] or [code = class: "mono text-indigo-300"]null[end]).
+          [end]
+          [div = class: "flex flex-col gap-4"]
+            [Code = file: "src/Site-Components/contributing/samples/if-usage.arcm", title: "Using If" !]
+            [Code = file: "src/Templates/shared/If.arcm", title: "src/Templates/shared/If.arcm" !]
+          [end]
+          [p = class: "mt-4 text-sm leading-relaxed text-[#8b8fa8]"]
+            The path to [code = class: "mono text-indigo-300"]If.arcm[end] depends on where your file is:
+            [code = class: "mono text-indigo-300"]../shared/If.arcm[end] from a layout, and
+            [code = class: "mono text-indigo-300"]../../shared/If.arcm[end] from a file in
+            [code = class: "mono text-indigo-300"]sections/[end]. The [code = class: "mono text-indigo-300"]shared/[end]
+            folder is registered for you, like [code = class: "mono text-indigo-300"]sections/[end].
+          [end]
+        [end]
+      [end:Step]
+
+      [Step = n: 4, title: "Configure it"]
+        [p = class: "text-sm leading-relaxed text-[#8b8fa8]"]
+          Name, default font, demo data, the placeholders shown for empty fields, and which form sections and inputs to hide.
+          Fonts are listed in [code = class: "mono text-indigo-300"]src/Utilities/fonts.ts[end].
+        [end]
+        [Code = file: "src/Site-Components/contributing/samples/config.js", lang: "js", title: "config.ts" !]
+      [end:Step]
+
+      [Step = n: 5, title: "Register it"]
+        [p = class: "text-sm leading-relaxed text-[#8b8fa8]"]
+          Import the layout with [code = class: "mono text-indigo-300"]?raw[end] and add the template to the list.
+        [end]
+        [Code = file: "src/Site-Components/contributing/samples/register.js", lang: "js", title: "src/Templates/index.ts" !]
+      [end:Step]
+
+      [Step = n: 6, title: "Try it"]
+        [p = class: "text-sm leading-relaxed text-[#8b8fa8]"]
+          Run [code = class: "mono text-indigo-300"]npm run dev[end], open the builder, pick your template in the top bar and press
+          [strong = class: "text-white"]Fill with demo data[end]. The preview updates as you edit your files.
+        [end]
+      [end:Step]
+
+      [Step = n: 7, title: "Send a pull request"]
+        [p = class: "text-sm leading-relaxed text-[#8b8fa8]"]
+          When the template looks right, commit it, push your branch and open a pull request on GitHub.
+          Add a screenshot of the preview so it is easy to review.
+        [end]
+        [Code = file: "src/Site-Components/contributing/samples/pull-request.sh", lang: "bash", title: "Terminal" !]
+        [div = class: "rounded-lg border border-indigo-500/30 bg-indigo-500/5 px-4 py-3 text-sm leading-relaxed text-[#8b8fa8]"]
+          [strong = class: "text-indigo-300"]Before you send it: [end]check the preview with the demo data, with a long CV
+          and with empty fields, and make sure [code = class: "mono text-indigo-300"]npm run build[end] passes.
+        [end]
+      [end:Step]
+    [end]
+
+    # Reference
+    [div = class: "mb-16 flex flex-col gap-6"]
+      [div = class: "overflow-hidden rounded-lg border border-[#2a2a38]"]
+        [div = class: "border-b border-[#2a2a38] bg-[#13131A] px-5 py-3.5"]
+          [p = class: "mono text-xs uppercase tracking-widest text-[#8b8fa8]"]What ArcMoon.props() gives you[end]
+        [end]
+        [p = class: "border-b border-[#2a2a38] px-5 py-4 text-sm leading-relaxed text-[#8b8fa8]"]
+          Every example is complete: it reads the values it needs with
+          [code = class: "mono text-indigo-300"]ArcMoon.props()[end], then uses them. Copy one into your template and change the classes.
+        [end]
+        [div = class: "divide-y divide-[#2a2a38]"]
+          [for-each = ${ data }$, as: "row"]
+            [div = class: "flex flex-col gap-2 px-5 py-4 sm:flex-row sm:gap-4"]
+              [code = class: "mono w-28 shrink-0 text-xs text-indigo-300"]${ row[0] }$[end]
+              [div = class: "flex min-w-0 flex-1 flex-col gap-2"]
+                [span = class: "mono text-xs leading-relaxed text-[#8b8fa8]"]${ row[1] }$[end]
+                [pre = class: "mono m-0 overflow-x-auto rounded border border-[#2a2a38] bg-[#13131A] p-3 text-xs leading-relaxed text-[#c9cbd8]"][code]${ hl(row[2]) }$[end][end]
+              [end]
+            [end]
+          [end]
+        [end]
+      [end]
+
+      [div = class: "flex flex-col gap-6"]
+        [div = class: "overflow-hidden rounded-lg border border-amber-500/30 bg-amber-500/5"]
+          [div = class: "border-b border-amber-500/20 px-5 py-3.5"]
+            [p = class: "mono text-xs uppercase tracking-widest text-amber-300"]Good to know: the PDF[end]
+          [end]
+          [ul = class: "m-0 flex list-none flex-col gap-3 p-5"]
+            [for-each = ${ pdfTips }$, as: "tip"]
+              [li = class: "text-sm leading-relaxed text-[#8b8fa8]"]
+                [strong = class: "text-white"]${ tip[0] }$[end] ${ tip[1] }$
+              [end]
+            [end]
+          [end]
+        [end]
+      [end]
+    [end]
+
+    # Open source
+    [div = class: "flex flex-col items-start justify-between gap-6 rounded-lg border border-[#2a2a38] bg-[#13131A] p-8 sm:flex-row sm:items-center"]
+      [div = class: "max-w-lg"]
+        [p = class: "mono mb-2 text-xs font-medium uppercase tracking-widest text-indigo-400"]Open source[end]
+        [h3 = class: "mb-2 text-xl font-bold tracking-tight text-white"]Built in the open, free forever.[end]
+        [p = class: "text-sm leading-relaxed text-[#8b8fa8]"]
+          Quick CV is open source. Read the code, report an issue, or send a template as a pull request.
+        [end]
+      [end]
+      [div = class: "flex flex-wrap gap-3"]
+        [a = href: "https://github.com/Adam-Elmi/Quick-CV", target: "_blank", rel: "noopener noreferrer", class: "inline-flex items-center gap-2 rounded bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500"]
+          [i = class: "fa-brands fa-github text-sm" !]View on GitHub
+        [end]
+        [a = href: "https://adam-elmi.github.io/ArcMoon-Site/docs/", target: "_blank", rel: "noopener noreferrer", class: "inline-flex items-center gap-2 rounded border border-[#3d3f52] px-5 py-2.5 text-sm font-semibold text-[#c9cbd8] transition-colors hover:border-indigo-500/60 hover:text-white"]
+          [i = class: "fa-solid fa-book text-xs" !]ArcMoon docs
+        [end]
+      [end]
+    [end]
+
+  [end]
+[end]

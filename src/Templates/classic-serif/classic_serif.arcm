@@ -1,0 +1,49 @@
+# Classic Serif: one column, serif type, dates in a left column. No photo.
+# The layout holds the page and its CSS; each part of the CV is a file in sections/.
+[import = Header: "./sections/header.arcm" !]
+[import = Experience: "./sections/experience.arcm" !]
+[import = Education: "./sections/education.arcm" !]
+[import = Projects: "./sections/projects.arcm" !]
+[import = Skills: "./sections/skills.arcm" !]
+[import = Languages: "./sections/languages.arcm" !]
+[import = Awards: "./sections/awards.arcm" !]
+[import = Certifications: "./sections/certifications.arcm" !]
+
+${
+  const { profile, titles, links, experience, education, skills, projects, languages, awards, certifications } = ArcMoon.props();
+}$
+
+# Classes sit directly on the elements and every flex row says flex-direction, so the PDF renderer reads them the same way as the preview
+[style]
+  body { font-family: 'Times-Roman', serif; color: #1a1a1a; line-height: 1.4; margin: 0; padding: 0; }
+  .page { padding: 36px 42px 0; }
+  .name { font-size: 28px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; margin: 0; }
+  .role { font-size: 14px; font-style: italic; color: #444; margin-top: 4px; }
+  .contact { font-size: 11px; color: #333; margin-top: 8px; }
+  .more { display: flex; flex-direction: row; flex-wrap: wrap; }
+  .more-item { font-size: 11px; color: #333; margin-top: 3px; margin-right: 16px; }
+  .links { display: flex; flex-direction: row; flex-wrap: wrap; margin-top: 3px; font-size: 11px; color: #444; }
+  .link { margin-right: 16px; }
+  .summary { font-size: 12px; line-height: 1.5; margin-top: 12px; color: #222; }
+  .heading { font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid #1a1a1a; padding-bottom: 3px; margin-top: 18px; }
+  .entry { display: flex; flex-direction: row; margin-top: 9px; }
+  .when { width: 22%; font-size: 10px; color: #555; padding-right: 10px; }
+  .what { flex: 1; }
+  .title { font-size: 12px; font-weight: bold; }
+  .sub { font-size: 11px; font-style: italic; color: #444; }
+  .text { font-size: 11px; margin-top: 3px; color: #222; }
+  .url { font-size: 10px; color: #444; margin-top: 2px; }
+  .inline { display: flex; flex-direction: row; flex-wrap: wrap; }
+  .item { font-size: 11px; margin-right: 18px; margin-top: 4px; }
+[end]
+
+[div = class: "page"]
+  [Header = profile: ${ profile }$, links: ${ links }$ !]
+  [Experience = title: ${ titles.experience }$, items: ${ experience }$ !]
+  [Education = title: ${ titles.education }$, items: ${ education }$ !]
+  [Projects = title: ${ titles.projects }$, items: ${ projects }$ !]
+  [Skills = title: ${ titles.skills }$, items: ${ skills }$ !]
+  [Languages = title: ${ titles.languages }$, items: ${ languages }$ !]
+  [Awards = title: ${ titles.awards }$, items: ${ awards }$ !]
+  [Certifications = title: ${ titles.certifications }$, items: ${ certifications }$ !]
+[end]
