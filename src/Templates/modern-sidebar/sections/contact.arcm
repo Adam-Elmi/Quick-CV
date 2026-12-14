@@ -1,0 +1,15 @@
+# Email, phone, place and links. The heading is the Section Title from the form (default CONTACT).
+${
+  const { profile, links = [] } = ArcMoon.props();
+  const lines = [profile.email, profile.email2, profile.phone, profile.phone2, profile.street1, profile.street2].filter(Boolean);
+}$
+[div = class: "side-block"]
+  [div = class: "side-title"]${ profile.sectionTitle }$[end]
+  [for-each = ${ lines }$, as: "line"]
+    [div = class: "side-line"]${ line }$[end]
+  [end]
+  [div = class: "side-line"]${ profile.city }$, ${ profile.country }$[end]
+  [for-each = ${ links }$, as: "link"]
+    [div = class: "side-line side-link"]${ link.url }$[end]
+  [end]
+[end]

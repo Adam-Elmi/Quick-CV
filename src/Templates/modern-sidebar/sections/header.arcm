@@ -1,0 +1,5 @@
+# Name, title and summary at the top of the main column
+${ const { profile } = ArcMoon.props(); }$
+[div = class: "name"]${ profile.firstName }$ ${ profile.lastName }$[end]
+[div = class: "role"]${ profile.title }$[end]
+[div = class: "summary"]${ profile.summary }$[end]

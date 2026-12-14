@@ -1,0 +1,27 @@
+# Name, title, contact line, links and summary on the left; the photo (if there is one) on the right
+[import = If: "../../shared/If.arcm" !]
+${
+  const { profile, links = [], picture } = ArcMoon.props();
+  const more = [profile.email2, profile.phone2, profile.street1, profile.street2].filter(Boolean);
+}$
+[div = class: "top"]
+  [div = class: "top-text"]
+    [div = class: "name"]${ profile.firstName }$ ${ profile.lastName }$[end]
+    [div = class: "role"]${ profile.title }$[end]
+    [div = class: "contact"]${ profile.email }$ | ${ profile.phone }$ | ${ profile.city }$, ${ profile.country }$[end]
+    [div = class: "more"]
+      [for-each = ${ more }$, as: "item"]
+        [div = class: "more-item"]${ item }$[end]
+      [end]
+    [end]
+    [div = class: "links"]
+      [for-each = ${ links }$, as: "link"]
+        [div = class: "link"]${ link.url }$[end]
+      [end]
+    [end]
+  [end]
+  [If = when: ${ picture }$]
+    [img = class: "photo", src: ${ picture }$, alt: "Profile photo" !]
+  [end:If]
+[end]
+[div = class: "summary"]${ profile.summary }$[end]

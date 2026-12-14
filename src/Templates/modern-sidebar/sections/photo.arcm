@@ -1,0 +1,8 @@
+# The round photo at the top of the sidebar; nothing is written when there is no photo
+[import = If: "../../shared/If.arcm" !]
+${ const { picture } = ArcMoon.props(); }$
+[If = when: ${ picture }$]
+  [div = class: "photo-box"]
+    [img = class: "photo", src: ${ picture }$, alt: "Profile photo" !]
+  [end]
+[end:If]

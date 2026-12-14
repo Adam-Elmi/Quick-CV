@@ -1,0 +1,32 @@
+# ###################
+# A highlighted code block, read from a file at build time.
+#   file:  path from the project folder     lang: "arcm" (default), "js", "bash" or "text"
+#   title: the name shown in the header
+# The copy button is wired up by Contributing.tsx (data-copy).
+# ###################
+${
+  import { readFile } from "node:fs/promises";
+  import { staticHighlight, highlightJs } from "arcmoon-highlight";
+  import Prism from "prismjs";
+  import "prismjs/components/prism-bash.js";
+
+  const { file, lang = "arcm", title = file } = ArcMoon.props();
+  const code = (await readFile(file, "utf8")).replace(/\s+$/, "");
+  const html =
+    lang === "arcm" ? staticHighlight(code, { classPrefix: "arcm-" })
+    : lang === "js" ? highlightJs(code, { classPrefix: "arcm-" })
+    : lang === "bash" ? Prism.highlight(code, Prism.languages.bash, "bash")
+    : null;
+  const label = { arcm: "ArcMoon", js: "JavaScript", bash: "Terminal", text: "Text" }[lang];
+}$
+
+[figure = class: "m-0 overflow-hidden rounded-lg border border-[#2a2a38] bg-[#13131A]"]
+  [figcaption = class: "flex items-center justify-between gap-3 border-b border-[#2a2a38] bg-[#16161f] px-4 py-2"]
+    [span = class: "mono truncate text-xs text-[#c9cbd8]"]${ title }$[end]
+    [div = class: "flex shrink-0 items-center gap-3"]
+      [span = class: "mono text-[10px] uppercase tracking-widest text-[#6b6f86]"]${ label }$[end]
+      [button = type: "button", data-copy: "", aria-label: "Copy code", class: "mono rounded border border-[#2a2a38] px-2 py-0.5 text-[10px] uppercase tracking-widest text-[#8b8fa8] transition-colors hover:border-indigo-500/60 hover:text-white"]Copy[end]
+    [end]
+  [end]
+  [pre = class: "mono m-0 overflow-x-auto p-4 text-xs leading-relaxed text-[#c9cbd8]"][code]${ html ? { raw: html } : code }$[end][end]
+[end]

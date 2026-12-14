@@ -1,0 +1,10 @@
+${ const { title, items = [] } = ArcMoon.props(); }$
+[div = class: "side-block"]
+  [div = class: "side-title"]${ title }$[end]
+  [for-each = ${ items }$, as: "lang"]
+    [div = class: "side-item"]
+      [div = class: "side-line"]${ lang.name }$[end]
+      [div = class: "side-muted"]${ lang.level }$[end]
+    [end]
+  [end]
+[end]

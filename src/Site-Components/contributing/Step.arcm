@@ -1,0 +1,11 @@
+# ###################
+# One numbered step on the timeline: n (number), title; the body is the slot
+# ###################
+${ const { n, title } = ArcMoon.props(); }$
+
+[div = class: "relative pb-12 pl-12 last:pb-0 sm:pl-16 [&:last-child>[aria-hidden]]:hidden"]
+  [span = class: "mono absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full border border-indigo-500/40 bg-indigo-500/10 text-xs font-bold text-indigo-300"]${ n }$[end]
+  [span = class: "absolute bottom-0 left-4 top-10 w-px bg-[#2a2a38]", aria-hidden: "true" !]
+  [h3 = class: "mb-2 text-lg font-bold leading-8 tracking-tight text-white"]${ title }$[end]
+  [div = class: "flex flex-col gap-4"][slot!][end]
+[end]

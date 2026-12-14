@@ -1,0 +1,7 @@
+${ const { title, items = [] } = ArcMoon.props(); }$
+[div = class: "heading"]${ title }$[end]
+[div = class: "inline"]
+  [for-each = ${ items }$, as: "lang"]
+    [div = class: "item"]${ lang.name }$: ${ lang.level }$[end]
+  [end]
+[end]

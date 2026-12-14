@@ -1,0 +1,19 @@
+# Name, title, contact line, links and summary
+${
+  const { profile, links = [] } = ArcMoon.props();
+  const more = [profile.email2, profile.phone2, profile.street1, profile.street2].filter(Boolean);
+}$
+[div = class: "name"]${ profile.firstName }$ ${ profile.lastName }$[end]
+[div = class: "role"]${ profile.title }$[end]
+[div = class: "contact"]${ profile.email }$ | ${ profile.phone }$ | ${ profile.city }$, ${ profile.country }$[end]
+[div = class: "more"]
+  [for-each = ${ more }$, as: "item"]
+    [div = class: "more-item"]${ item }$[end]
+  [end]
+[end]
+[div = class: "links"]
+  [for-each = ${ links }$, as: "link"]
+    [div = class: "link"]${ link.url }$[end]
+  [end]
+[end]
+[div = class: "summary"]${ profile.summary }$[end]
