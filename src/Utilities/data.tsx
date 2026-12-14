@@ -11,6 +11,7 @@ import {
   SvgAbout,
   SvgOpen,
   SvgCreate2,
+  SvgFile,
 } from "../Svg-Components/Svg";
 
 // Used in Header and Sidebar components
@@ -29,6 +30,11 @@ const sections = [
     section_name: "Create cv",
     path: "/create-cv",
     icon: <SvgCreate2 />,
+  },
+  {
+    section_name: "Docs",
+    path: "/docs",
+    icon: <SvgFile width={22} height={22} />,
   },
   {
     section_name: "About",
