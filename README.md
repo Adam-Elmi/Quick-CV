@@ -1,63 +1,46 @@
 # Quick CV
 
-A browser-based CV builder. Fill in your details, pick a template, and download a PDF — no account, no server, nothing stored outside your own device.
+A free CV builder that runs in your browser. Pick a template, fill in your details, watch the PDF update as you type, and download it.
 
-Templates are written in [SomMark](https://github.com/Adam-Elmi/SomMark), a markup language that makes it easy for contributors to design and add new CV layouts.
+No account, no server. Your data stays on your device.
 
-> **Status: 99% complete — only more templates remain.**
+## Features
 
----
+- Sections for profile, education, experience, skills, projects, languages, awards and certifications
+- Live PDF preview
+- Bold, italic, color and size for any text
+- A4 or Letter pages, and a choice of fonts
+- Demo data to try a template quickly
+- Three templates: Basic CV, Modern Sidebar and Classic Serif
 
-## Todo
+## Templates are written in ArcMoon
 
-### Core App
-- [x] CV form with sections: Profile, Education, Experience, Skills, Projects, Languages, Awards, Certifications
-- [x] Per-field text styling — bold, italic, color, font size
-- [x] Live PDF preview with zoom controls
-- [x] PDF download
-- [x] Page counter in preview (Page 1 / N)
-- [x] Mobile layout — edit / preview tab toggle
-- [x] Responsive across screen sizes
+[ArcMoon](https://adam-elmi.github.io/ArcMoon-Site/docs/) is a template language for web pages. You write `.arcm` files and ArcMoon builds them into plain HTML.
 
-### Data & Storage
-- [x] All data stored in localStorage — nothing sent to a server
-- [x] Storage usage tracker
-- [x] Fill with demo data (per-template sample data defined by contributors)
-- [x] Clear all data
-- [x] Zoom level and selected template survive a data reset
+Every CV layout in Quick CV is an ArcMoon template. Your details arrive as plain lists, and each part of the CV is a loop.
 
-### Templates
-- [x] Template engine — layouts written in SomMark
-- [x] Template selector in the topbar
-- [x] Each template defines its own fonts, placeholder defaults, and demo data in a config file
-- [x] Basic CV template
-- [x] Modern Sidebar template
-- [ ] More templates
+## Add your own template
 
-### Customization
-- [x] Page size — A4 / Letter
-- [x] Font family (options defined per template)
-- [x] Custom CV filename
-- [x] Settings panel (ready for future options)
+The steps are in the app, on the **Docs** page (`/docs`). In short:
 
----
+1. Fork and clone this repo.
+2. Add a folder in `src/Templates/` with a layout (`.arcm`) and a `config.ts`.
+3. Register it in `src/Templates/index.ts`.
+4. Open a pull request.
 
-## Adding a Template
+## Run it locally
 
-Templates live in `src/Templates/`. Each template is a folder containing:
+```bash
+npm install
+npm run dev
+```
 
-- `*.smark` — the CV layout written in SomMark
-- `config.ts` — template name, supported fonts, required fields, placeholder defaults, and demo data
+Build for production with `npm run build`.
 
-See the Developer Guide inside the app for full instructions.
+## Built with
 
+React, TypeScript, Vite, Tailwind CSS, ArcMoon, and react-pdf for the PDF.
 
----
+## License
 
-## Tech Stack
-
-- React + TypeScript + Vite
-- Tailwind CSS
-- SomMark (template engine)
-- react-pdf / react-pdf-html (PDF generation)
-- react-colorful (color picker)
+MIT
